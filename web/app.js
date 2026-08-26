@@ -97,6 +97,7 @@ function closeGamePop() { $('game-pop').hidden = true; $('game-btn').setAttribut
 $('game-btn').onclick = () => ($('game-pop').hidden ? openGamePop() : closeGamePop());
 $('game-search').oninput = (e) => renderGameList(e.target.value);
 document.addEventListener('click', (e) => {
+  if (!e.target.isConnected) return; // the click re-rendered its own target (tab, list item); not an outside click
   if (!$('game-picker').contains(e.target)) closeGamePop();
   if (!$('bind-pop').contains(e.target) && !e.target.closest('.chip')) closeBindPop();
 });
