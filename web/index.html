@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>deckbind</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-name">deckbind</span>
+  </div>
+  <div class="status" id="status"><span class="dot"></span><span class="status-text">Connecting to the Deck…</span></div>
+  <div class="pickers">
+    <div class="picker" id="game-picker">
+      <button class="picker-btn" id="game-btn" aria-haspopup="listbox" aria-expanded="false">
+        <img class="game-icon" id="game-icon" alt="" hidden>
+        <span class="picker-label" id="game-label">Choose a game</span>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="pop game-pop" id="game-pop" hidden>
+        <input type="search" id="game-search" placeholder="Search installed games" autocomplete="off">
+        <ul id="game-list" role="listbox"></ul>
+      </div>
+    </div>
+    <label class="picker native">
+      <span class="sr-only">Controller</span>
+      <select id="controller-select"></select>
+    </label>
+  </div>
+</header>
+
+<section class="layout-bar" id="layout-bar" hidden>
+  <div class="layout-name">
+    <span class="eyebrow">Layout in use</span>
+    <span class="layout-title" id="layout-title">–</span>
+    <span class="layout-kind" id="layout-kind"></span>
+  </div>
+  <button class="btn ghost" id="change-layout">Change layout</button>
+  <label class="picker native set-picker">
+    <span class="eyebrow">Action set</span>
+    <select id="set-select"></select>
+  </label>
+</section>
+
+<main id="main">
+  <div class="empty" id="empty">
+    <p class="empty-title">Pick a game to see its controls.</p>
+    <p class="empty-sub">Changes apply on the Deck the moment you make them, even mid-game.</p>
+  </div>
+  <div class="board" id="board" hidden></div>
+</main>
+
+<div class="pop picker-pop" id="bind-pop" hidden role="dialog" aria-label="Choose a binding">
+  <div class="pop-tabs" id="bind-tabs"></div>
+  <input type="search" id="bind-search" placeholder="Search" autocomplete="off">
+  <ul id="bind-list" role="listbox"></ul>
+  <div class="pop-foot" id="bind-foot"></div>
+</div>
+
+<div class="modal" id="layout-modal" hidden role="dialog" aria-label="Change layout">
+  <div class="modal-card">
+    <div class="modal-head">
+      <span class="modal-title">Change layout</span>
+      <button class="btn ghost" id="layout-close">Close</button>
+    </div>
+    <ul class="layout-list" id="layout-list"></ul>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

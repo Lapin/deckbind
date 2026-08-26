@@ -1,0 +1,12 @@
+{
+  "name": "deckbind",
+  "version": "0.1.0",
+  "description": "Edit Steam Deck controller layouts from your PC's browser, live, while the game runs.",
+  "type": "module",
+  "bin": { "deckbind": "server/index.js" },
+  "scripts": {
+    "start": "node server/index.js"
+  },
+  "engines": { "node": ">=22" },
+  "license": "MIT"
+}
